@@ -47,7 +47,8 @@
 <div class="toast" id="toast" role="status"></div><div class="auth-modal" id="authModal"><div class="auth-card"><h2>Welcome to QR Studio</h2><p>Sign in to sync your QR codes securely across sessions.</p><label for="authEmail">EMAIL ADDRESS</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"><label for="authPassword">PASSWORD</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button id="authSignIn" class="auth-primary">Sign in</button> <button id="authSignUp">Create account</button><div class="auth-error" id="authError"></div><button id="authClose">Close</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(()=>{const $=id=>document.getElementById(id);let kind='url',lastValue='',generated=0,downloads=0,history=[],supabase=null,currentUser=null;try{history=JSON.parse(localStorage.getItem('qrStudioHistory')||'[]')}catch{}\nconst SUPABASE_URL='https://tmhcasywotrqscdqqnqo.supabase.co';const SUPABASE_KEY='sb_publishable_c5vNwhezhKNo3N-gizo_cQ_41MJVyd1';if(window.supabase?.createClient)supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+(()=>{const $=id=>document.getElementById(id);let kind='url',lastValue='',generated=0,downloads=0,history=[],supabase=null,currentUser=null;try{history=JSON.parse(localStorage.getItem('qrStudioHistory')||'[]')}catch{}
+const SUPABASE_URL='https://tmhcasywotrqscdqqnqo.supabase.co';const SUPABASE_KEY='sb_publishable_c5vNwhezhKNo3N-gizo_cQ_41MJVyd1';if(window.supabase?.createClient)supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const types=[...document.querySelectorAll('.type[data-kind]')];function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
 function escapeWifi(v){return v.replace(/[\\;,:"]/g,'\\$&')}
 function valueForQr(){if(kind==='wifi'){const ssid=$('ssid').value.trim(),security=$('wifiSecurity').value,password=$('wifiPassword').value;if(!ssid)throw Error('Enter your Wi-Fi network name.');return 'WIFI:T:'+security+';S:'+escapeWifi(ssid)+';P:'+escapeWifi(password)+';H:'+($('hiddenWifi').checked?'true':'false')+';;'}if(kind==='email'){const to=$('emailTo').value.trim();if(!to||!$('emailTo').checkValidity())throw Error('Enter a valid email address.');return 'mailto:'+to+'?subject='+encodeURIComponent($('emailSubject').value)+'&body='+encodeURIComponent($('emailBody').value)}const v=$('contentInput').value.trim();if(!v)throw Error('Add your content first.');if(kind==='url'){let u;try{u=new URL(v)}catch{throw Error('Enter a valid URL such as https://example.com.')}if(!['http:','https:'].includes(u.protocol))throw Error('URL must start with http:// or https://.')}return v}
@@ -61,6 +62,66 @@ $('downloadPng').addEventListener('click',()=>{const canvas=$('qrPaper').querySe
 $('copyContent').addEventListener('click',async()=>{if(!lastValue)return;try{await navigator.clipboard.writeText(lastValue);$('previewNotice').textContent='Encoded content copied.'}catch{$('previewNotice').textContent='Clipboard unavailable in this browser.'}});
 $('clearBtn').addEventListener('click',()=>{['contentInput','ssid','wifiPassword','emailTo','emailSubject','emailBody'].forEach(id=>$(id).value='');$('qrPaper').innerHTML='<div class="emptyqr"><b>▦</b><span>Your QR code will appear here</span></div>';$('previewTitle').textContent='Ready when you are';$('previewSubtitle').textContent='Choose a content type and generate your code.';$('previewBadge').textContent='NOT GENERATED';$('downloadPng').disabled=true;$('copyContent').disabled=true;$('formNotice').textContent='';$('previewNotice').textContent='';lastValue='';toast('Form reset.')});
 $('focusGenerate').addEventListener('click',()=>$('contentInput').focus());$('historyNav').addEventListener('click',()=>document.querySelector('.history').scrollIntoView({behavior:'smooth'}));$('helpNav').addEventListener('click',()=>toast('Choose a content type, customize your QR and click Generate.'));$('upgradeBtn').addEventListener('click',()=>toast('More workspace tools are coming soon.'));
+
+async function saveQrToCloud(item){
+ if(!supabase||!currentUser) throw new Error('Please sign in first.');
+ const {error}=await supabase.from('qr_codes').insert({user_id:currentUser.id,title:item.title,content_type:item.kind,content:{value:item.value},foreground_color:item.foreground,background_color:item.background,size:item.size});
+ if(error) throw error;
+}
+async function loadQrFromCloud(){
+ if(!supabase||!currentUser)return;
+ const {data,error}=await supabase.from('qr_codes').select('id,title,content_type,content,foreground_color,background_color,size,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(20);
+ if(error)throw error;
+ history=(data||[]).map(r=>({id:r.id,kind:r.content_type,value:r.content?.value||'',title:r.title,date:new Date(r.created_at).toLocaleString(),foreground:r.foreground_color,background:r.background_color,size:r.size}));
+ try{localStorage.setItem('qrStudioHistory',JSON.stringify(history))}catch{}
+ renderHistory();
+}
+function showAuthError(message){$('authError').textContent=message||''}
+function setSignedIn(user){
+ currentUser=user||null;
+ $('authStatus').textContent=user?(user.email||'Signed in'):'Local workspace';
+ $('loginOpen').style.display=user?'none':'inline-block';
+ $('logoutBtn').style.display=user?'inline-block':'none';
+ if(user) loadQrFromCloud().catch(e=>toast('Could not load cloud QR codes: '+e.message));
+ else renderHistory();
+}
+$('loginOpen').addEventListener('click',()=>{$('authModal').classList.add('open');showAuthError('')});
+$('authClose').addEventListener('click',()=>$('authModal').classList.remove('open'));
+$('authModal').addEventListener('click',e=>{if(e.target===$('authModal'))$('authModal').classList.remove('open')});
+$('authSignIn').addEventListener('click',async()=>{
+ if(!supabase){showAuthError('Supabase client failed to load. Refresh and retry.');return}
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!email||!password){showAuthError('Enter email and password.');return}
+ $('authSignIn').disabled=true;showAuthError('Signing in…');
+ const {data,error}=await supabase.auth.signInWithPassword({email,password});
+ $('authSignIn').disabled=false;
+ if(error){showAuthError(error.message);return}
+ setSignedIn(data.user);$('authModal').classList.remove('open');showAuthError('');toast('Signed in successfully.');
+});
+$('authSignUp').addEventListener('click',async()=>{
+ if(!supabase){showAuthError('Supabase client failed to load. Refresh and retry.');return}
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!email||password.length<8){showAuthError('Enter a valid email and password of at least 8 characters.');return}
+ $('authSignUp').disabled=true;showAuthError('Creating account…');
+ const {data,error}=await supabase.auth.signUp({email,password});
+ $('authSignUp').disabled=false;
+ if(error){showAuthError(error.message);return}
+ if(data.session){setSignedIn(data.user);$('authModal').classList.remove('open');toast('Account created.')}
+ else showAuthError('Account created. Check your email to confirm, then sign in.');
+});
+$('logoutBtn').addEventListener('click',async()=>{
+ if(!supabase)return;
+ const {error}=await supabase.auth.signOut();
+ if(error){toast('Sign out failed: '+error.message);return}
+ setSignedIn(null);toast('Signed out.');
+});
+if(supabase){
+ supabase.auth.getSession().then(({data,error})=>{if(error)toast('Auth check failed: '+error.message);setSignedIn(data?.session?.user||null)});
+ supabase.auth.onAuthStateChange((_event,session)=>setSignedIn(session?.user||null));
+}else{
+ $('authStatus').textContent='Supabase unavailable';
+ $('loginOpen').disabled=true;
+}
 renderHistory();
 })();
 </script></body></html>
