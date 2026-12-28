@@ -1,63 +1,57 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080f25">
-  <title>Sign in | Nova</title>
-  <style>
-    :root{color-scheme:dark;--bg:#080f25;--panel:rgba(14,25,55,.82);--line:rgba(148,173,255,.17);--muted:#9aa9c9;--blue:#5578ff;--cyan:#55d7ef}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#f6f8ff;background:radial-gradient(ellipse at 15% 15%,rgba(48,91,220,.26),transparent 38%),radial-gradient(ellipse at 85% 85%,rgba(31,173,208,.15),transparent 35%),var(--bg);display:grid;place-items:center;padding:28px;overflow-x:hidden}
-    .orb{position:fixed;border-radius:50%;filter:blur(2px);pointer-events:none}.orb.one{width:260px;height:260px;left:-130px;bottom:8%;background:rgba(58,91,255,.12)}.orb.two{width:190px;height:190px;right:-75px;top:8%;background:rgba(50,209,231,.1)}
-    .shell{width:min(100%,1000px);min-height:620px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:rgba(9,17,39,.78);box-shadow:0 28px 90px rgba(0,0,0,.42);backdrop-filter:blur(18px);position:relative}
-    .visual{padding:54px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(39,69,160,.45),rgba(9,20,49,.18)),radial-gradient(circle at 70% 45%,rgba(67,115,255,.28),transparent 45%);border-right:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.4px;font-size:19px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#6384ff,#28c8e4);display:grid;place-items:center;box-shadow:0 8px 24px #416bff55;font-size:20px}
-    .visual-copy h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-1.8px;margin:0 0 18px}.visual-copy h1 span{background:linear-gradient(90deg,#8ca6ff,#65e4f2);background-clip:text;color:transparent}.visual-copy p{max-width:350px;color:#b2c0df;line-height:1.75;margin:0;font-size:15px}
-    .visual-foot{color:#8394b8;font-size:12px;letter-spacing:.2px}.dots{display:flex;gap:7px;margin-top:28px}.dots i{height:4px;width:25px;border-radius:9px;background:#5277ff}.dots i:nth-child(2){width:8px;background:#6b83bd}.dots i:nth-child(3){width:8px;background:#6b83bd}
-    .form-side{padding:58px clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#7f9aff;font-weight:800;margin-bottom:13px}.form-side h2{font-size:30px;letter-spacing:-.8px;margin:0 0 9px}.sub{color:var(--muted);font-size:14px;margin:0 0 34px}
-    label{display:block;color:#dce5ff;font-size:13px;font-weight:650;margin:0 0 9px}.field{margin-bottom:21px}.input-wrap{position:relative}.input-wrap input{width:100%;height:52px;border:1px solid var(--line);border-radius:12px;background:rgba(4,11,29,.65);color:white;padding:0 15px;font-size:14px;outline:none;transition:.2s}.input-wrap input:focus{border-color:#6383ff;box-shadow:0 0 0 4px rgba(85,120,255,.13)}.input-wrap input::placeholder{color:#667797}.toggle{position:absolute;right:13px;top:50%;transform:translateY(-50%);border:0;background:none;color:#93a4c9;cursor:pointer;font-size:12px;font-weight:700}
-    .options{display:flex;justify-content:space-between;align-items:center;margin:2px 0 25px;font-size:12px;color:#aab8d6}.remember{display:flex;align-items:center;gap:8px}.remember input{accent-color:#6483ff;width:14px;height:14px}.options a,.signup a{color:#8ea6ff;text-decoration:none}.options a:hover,.signup a:hover{text-decoration:underline}
-    .submit{height:52px;width:100%;border:0;border-radius:12px;color:white;font-weight:750;font-size:14px;letter-spacing:.2px;background:linear-gradient(100deg,#5274ff,#3860df 55%,#247fc9);box-shadow:0 10px 26px rgba(61,99,230,.28);cursor:pointer;transition:transform .2s,filter .2s}.submit:hover{filter:brightness(1.12);transform:translateY(-1px)}.submit:disabled{opacity:.7;cursor:wait;transform:none}
-    .divider{display:flex;align-items:center;gap:14px;color:#7484a5;font-size:11px;margin:25px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}.signup{text-align:center;color:#99a9c9;font-size:13px}.notice{min-height:18px;font-size:12px;margin:12px 0 0;color:#79dfc0;text-align:center}.security{margin-top:28px;text-align:center;color:#6f80a3;font-size:11px}
-    @media(max-width:760px){body{padding:15px}.shell{grid-template-columns:1fr;min-height:0;max-width:480px}.visual{min-height:190px;padding:25px 27px;border-right:0;border-bottom:1px solid var(--line)}.visual-copy{margin-top:34px}.visual-copy h1{font-size:30px;margin-bottom:9px}.visual-copy p{font-size:12px;line-height:1.5}.visual-foot,.dots{display:none}.form-side{padding:34px 27px 30px}.form-side h2{font-size:26px}.sub{margin-bottom:27px}}
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1228">
+<title>QR Studio — Free QR Code Generator</title>
+<style>
+:root{color-scheme:dark;--bg:#080f22;--panel:#111d39;--line:#263657;--muted:#9aabc9;--blue:#6684ff;--cyan:#61d8ed}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#f5f7ff;background:radial-gradient(ellipse at 10% 0%,#253b7a66,transparent 38%),radial-gradient(ellipse at 90% 100%,#155a6c55,transparent 35%),var(--bg)}
+header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1120px)/2))}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.4px}.logo{height:38px;width:38px;border-radius:12px;background:linear-gradient(135deg,#6c85ff,#41cde2);display:grid;place-items:center;font-size:20px;box-shadow:0 8px 25px #526fff55}.brand small{display:block;color:#8295bd;font-weight:500;font-size:10px;letter-spacing:1.6px;margin-top:2px}
+.tag{font-size:12px;color:#9eb2d8;border:1px solid #ffffff20;padding:8px 12px;border-radius:99px}
+main{width:min(1120px,calc(100% - 40px));margin:58px auto 70px}.intro{text-align:center;margin-bottom:35px}.eyebrow{color:#8ca5ff;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:2px}.intro h1{font-size:clamp(34px,5vw,50px);letter-spacing:-1.8px;margin:12px 0}.intro h1 span{background:linear-gradient(90deg,#91a8ff,#6ce0ef);background-clip:text;color:transparent}.intro p{color:var(--muted);font-size:15px;margin:0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:22px;align-items:stretch}.card{background:linear-gradient(145deg,#14213fef,#0e1932f2);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 24px 70px #0003}.card h2{font-size:18px;margin:0 0 6px}.hint{color:var(--muted);font-size:12px;margin:0 0 24px}
+.types{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px}.type{border:1px solid #304267;background:#0b1630;color:#aebddd;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer}.type.active{color:white;border-color:#718cff;background:#526fe52a}
+label{display:block;font-size:12px;font-weight:700;color:#dce5ff;margin-bottom:9px}.field{margin-bottom:18px}input,textarea{width:100%;border:1px solid #304267;background:#09152d;color:white;border-radius:11px;padding:14px;font:inherit;font-size:14px;outline:none}input:focus,textarea:focus{border-color:#7790ff;box-shadow:0 0 0 3px #6684ff22}textarea{resize:vertical;min-height:112px;line-height:1.5}input::placeholder,textarea::placeholder{color:#687b9e}.helper{color:#7f91b4;font-size:11px;margin-top:8px}
+.primary,.secondary{height:48px;border-radius:11px;padding:0 18px;font-weight:800;font-size:13px;cursor:pointer}.primary{width:100%;border:0;color:white;background:linear-gradient(100deg,#6682ff,#3976d8 65%,#258ebd);box-shadow:0 10px 24px #426be744}.secondary{border:1px solid #3a4d72;background:#142344;color:#e6edff}.primary:hover,.secondary:hover{filter:brightness(1.12)}button:disabled{opacity:.5;cursor:not-allowed}
+.preview{display:flex;flex-direction:column;align-items:center;text-align:center}.qr-frame{width:250px;height:250px;background:#fff;border-radius:18px;display:grid;place-items:center;padding:15px;margin:18px 0 17px;box-shadow:0 15px 45px #0005}.qr-frame canvas,.qr-frame img{max-width:100%;height:auto}.placeholder{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#8b9bb8;font-size:12px;gap:10px;background:#f5f7fb;border-radius:8px}.placeholder b{font-size:36px;color:#c3cde0}.preview p{color:var(--muted);font-size:12px;margin:0 0 18px}.actions{display:flex;gap:9px;width:100%}.actions button{flex:1}.status{min-height:18px;color:#75dfbd;font-size:12px;margin-top:13px}
+footer{text-align:center;color:#7082a7;font-size:11px;padding:0 20px 30px}.wifi-fields{display:none}.wifi-fields.show{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wifi-fields .field{margin-bottom:18px}
+@media(max-width:760px){header{height:66px}main{margin:38px auto 45px}.workspace{grid-template-columns:1fr}.card{padding:22px}.preview{min-height:400px}.qr-frame{width:230px;height:230px}.intro p{line-height:1.6}.tag{font-size:10px}}
+</style></head>
 <body>
-  <div class="orb one"></div><div class="orb two"></div>
-  <main class="shell">
-    <section class="visual" aria-label="Welcome">
-      <div class="brand"><span class="mark">✦</span><span>NOVA<span style="color:#76dff0">.</span></span></div>
-      <div class="visual-copy">
-        <h1>Welcome back.<br><span>Move forward.</span></h1>
-        <p>Your workspace, projects and insights — all in one secure place. Sign in to continue where you left off.</p>
-        <div class="dots"><i></i><i></i><i></i></div>
-      </div>
-      <div class="visual-foot">© 2026 NOVA WORKSPACE. ALL RIGHTS RESERVED.</div>
-    </section>
-    <section class="form-side">
-      <div class="eyebrow">Your workspace awaits</div>
-      <h2>Sign in to your account</h2>
-      <p class="sub">Enter your details below to access your dashboard.</p>
-      <form id="loginForm">
-        <div class="field"><label for="email">Email address</label><div class="input-wrap"><input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="username" required></div></div>
-        <div class="field"><label for="password">Password</label><div class="input-wrap"><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="6" required><button class="toggle" type="button" id="togglePassword" aria-label="Show password">SHOW</button></div></div>
-        <div class="options"><label class="remember"><input type="checkbox" id="remember"> Remember me</label><a href="mailto:support@example.com?subject=Password%20reset">Forgot password?</a></div>
-        <button class="submit" id="submitBtn" type="submit">Sign in <span aria-hidden="true">→</span></button>
-        <p class="notice" id="notice" role="status" aria-live="polite"></p>
-      </form>
-      <div class="divider">OR</div>
-      <div class="signup">New to Nova? <a href="mailto:support@example.com?subject=Account%20request">Contact your administrator</a></div>
-      <div class="security">⌑ &nbsp; Secure sign-in experience · Demo interface</div>
-    </section>
-  </main>
-  <script>
-    const password = document.getElementById('password');
-    const toggle = document.getElementById('togglePassword');
-    const form = document.getElementById('loginForm');
-    const notice = document.getElementById('notice');
-    const submit = document.getElementById('submitBtn');
-    toggle.addEventListener('click', () => { const showing = password.type === 'text'; password.type = showing ? 'password' : 'text'; toggle.textContent = showing ? 'SHOW' : 'HIDE'; toggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password'); });
-    form.addEventListener('submit', (event) => { event.preventDefault(); if (!form.reportValidity()) return; submit.disabled = true; submit.textContent = 'Signing in…'; notice.textContent = 'Demo only — connect an authentication backend to enable real sign-in.'; window.setTimeout(() => { submit.disabled = false; submit.innerHTML = 'Sign in <span aria-hidden="true">→</span>'; }, 900); });
-  </script>
-</body>
-</html>
+<header><div class="brand"><span class="logo">▦</span><span>QR STUDIO<small>FREE QR GENERATOR</small></span></div><span class="tag">✦ Free · No sign-up</span></header>
+<main>
+<section class="intro"><div class="eyebrow">Simple. Fast. Private.</div><h1>Create your <span>QR code</span></h1><p>Turn links, text and Wi-Fi details into a QR code in seconds.</p></section>
+<section class="workspace">
+<div class="card">
+<h2>QR code details</h2><p class="hint">Choose what your QR code should contain.</p>
+<div class="types" role="group" aria-label="QR content type"><button class="type active" data-kind="url">🔗 URL</button><button class="type" data-kind="text">✎ Text</button><button class="type" data-kind="wifi">⌁ Wi-Fi</button></div>
+<div id="basicFields">
+<div class="field"><label id="mainLabel" for="mainInput">Website URL</label><textarea id="mainInput" placeholder="https://example.com" rows="3"></textarea><div class="helper" id="helper">Paste a full website link, including https://</div></div>
+</div>
+<div class="wifi-fields" id="wifiFields">
+<div class="field"><label for="ssid">Network name (SSID)</label><input id="ssid" placeholder="Your Wi-Fi name"></div>
+<div class="field"><label for="wifiPass">Password</label><input id="wifiPass" placeholder="Wi-Fi password"></div>
+<div class="field"><label for="security">Security</label><input id="security" value="WPA" readonly></div>
+<div class="field"><label for="hidden">Hidden network</label><input id="hidden" type="checkbox" style="width:auto;accent-color:#6684ff"></div>
+</div>
+<button class="primary" id="generate">Generate QR code&nbsp; →</button>
+</div>
+<div class="card preview">
+<h2>Your QR code</h2><p class="hint">Your QR will appear here, ready to save.</p>
+<div class="qr-frame" id="qrFrame"><div class="placeholder"><b>▦</b><span>Your QR preview</span></div></div>
+<p id="previewText">Enter your content and click Generate QR code.</p>
+<div class="actions"><button class="secondary" id="download" disabled>↓ Download PNG</button><button class="secondary" id="copy" disabled>Copy content</button></div><div class="status" id="status" role="status"></div>
+</div>
+</section></main>
+<footer>QR Studio · Free browser-based tool · Your entered content is processed in this browser.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+let kind='url',lastValue='';
+const buttons=document.querySelectorAll('.type'),mainInput=document.getElementById('mainInput'),mainLabel=document.getElementById('mainLabel'),helper=document.getElementById('helper'),basic=document.getElementById('basicFields'),wifi=document.getElementById('wifiFields'),frame=document.getElementById('qrFrame'),status=document.getElementById('status'),previewText=document.getElementById('previewText'),download=document.getElementById('download'),copy=document.getElementById('copy');
+buttons.forEach(btn=>btn.addEventListener('click',()=>{kind=btn.dataset.kind;buttons.forEach(b=>b.classList.toggle('active',b===btn));basic.style.display=kind==='wifi'?'none':'block';wifi.classList.toggle('show',kind==='wifi');mainLabel.textContent=kind==='url'?'Website URL':'Your text';mainInput.placeholder=kind==='url'?'https://example.com':'Type something to turn into a QR code';helper.textContent=kind==='url'?'Paste a full website link, including https://':'Your text stays in this browser.';status.textContent='';}));
+function getValue(){if(kind==='wifi'){const ssid=document.getElementById('ssid').value.trim(),pass=document.getElementById('wifiPass').value,hidden=document.getElementById('hidden').checked;if(!ssid)throw Error('Please enter your Wi-Fi network name.');return 'WIFI:T:WPA;S:'+ssid.replace(/[\\;,:"]/g,'\\$&')+';P:'+pass.replace(/[\\;,:"]/g,'\\$&')+';H:'+(hidden?'true':'false')+';;';}const value=mainInput.value.trim();if(!value)throw Error('Please enter a URL or text first.');if(kind==='url'){let u;try{u=new URL(value)}catch{throw Error('Please enter a valid website URL, e.g. https://example.com.')}if(!['http:','https:'].includes(u.protocol))throw Error('Use a link beginning with http:// or https://.');}return value;}
+document.getElementById('generate').addEventListener('click',()=>{try{if(typeof QRCode==='undefined')throw Error('QR library did not load. Check your internet connection and try again.');const value=getValue();frame.innerHTML='';new QRCode(frame,{text:value,width:220,height:220,colorDark:'#101a30',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});lastValue=value;previewText.textContent=kind==='wifi'?'Scan with your phone camera to connect to Wi-Fi.':'Scan this code with your phone camera.';download.disabled=false;copy.disabled=false;status.textContent='QR code generated successfully.';}catch(e){status.textContent=e.message;status.style.color='#ff9b9b';}});
+download.addEventListener('click',()=>{const canvas=frame.querySelector('canvas'),img=frame.querySelector('img');let url;if(canvas)url=canvas.toDataURL('image/png');else if(img)url=img.src;else return;const a=document.createElement('a');a.href=url;a.download='qr-studio-code.png';a.click();status.style.color='#75dfbd';status.textContent='PNG download started.';});
+copy.addEventListener('click',async()=>{if(!lastValue)return;try{await navigator.clipboard.writeText(lastValue);status.style.color='#75dfbd';status.textContent='Content copied.';}catch{status.style.color='#ffcf85';status.textContent='Clipboard access unavailable in this browser.';}});
+</script></body></html>
